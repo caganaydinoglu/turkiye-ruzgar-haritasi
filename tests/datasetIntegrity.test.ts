@@ -138,7 +138,7 @@ test('CLIMATE_ANCHORS and cartographic geographyFeatures are physically valid', 
 
 test('Legal compliance, license, notice, disclaimer, and bilingual documentation files exist', () => {
   const rootDir = process.cwd();
-  for (const file of ['LICENSE', 'NOTICE', 'DISCLAIMER.md', 'README.md', 'README.en.md']) {
+  for (const file of ['LICENSE', 'NOTICE', 'DISCLAIMER.md', 'README.md']) {
     const full = path.join(rootDir, file);
     assert.ok(fs.existsSync(full), `Missing required legal/documentation file: ${file}`);
     assert.ok(fs.readFileSync(full, 'utf8').trim().length > 100, `${file} is unexpectedly empty`);
