@@ -1,5 +1,5 @@
 <p align="left">
-  <img src="public/assets/brand/logo-black.png" alt="Çağan Aydınoğlu Logo" width="56" />
+  <img src="public/assets/brand/logo-white.png" alt="Çağan Aydınoğlu Logo" width="56" />
 </p>
 
 # Türkiye Rüzgar Atlası
