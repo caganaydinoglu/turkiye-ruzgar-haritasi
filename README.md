@@ -6,7 +6,7 @@
 
 **Türkiye ve Kuzey Kıbrıs — İl ve İlçe Bazlı Rüzgar Enerjisi Santrali (RES) Potansiyel ve Fizibilite Atlası**
 
-🌐 **Dil / Language:** **Türkçe** | [English](README.en.md)
+🌐 **Dil / Language:** [Türkçe](#türkiye-rüzgar-atlası) | [English](#turkiye-wind-atlas)
 
 🚀 **Canlı Demo:** [caganaydinoglu.github.io/turkiye-ruzgar-haritasi](https://caganaydinoglu.github.io/turkiye-ruzgar-haritasi/)
 
@@ -104,3 +104,106 @@ npm run build
 
 - **Geliştirici:** **Çağan Aydınoğlu** — [github.com/caganaydinoglu](https://github.com/caganaydinoglu)
 - **Lisans:** Kaynak kod [MIT Lisansı](LICENSE) altında lisanslanmıştır. Üçüncü taraf harita verileri ve marka varlıkları için [`NOTICE`](NOTICE) dosyası geçerlidir.
+
+---
+
+# Turkiye Wind Atlas
+
+**Turkiye & Northern Cyprus — Province & District Wind Turbine (RES) Feasibility and Potential Atlas**
+
+🚀 **Live Demo:** [caganaydinoglu.github.io/turkiye-ruzgar-haritasi](https://caganaydinoglu.github.io/turkiye-ruzgar-haritasi/)
+
+An interactive cartographic wind-resource engineering and feasibility platform covering **all 81 provinces and 973 districts of Turkiye** alongside **6 districts of Northern Cyprus** (82 regions, 979 districts total). Compare hub-height wind speed, Rayleigh wind power density, terrain slope, surface roughness, air density, and estimated payback on a parchment-inspired multi-LOD map.
+
+---
+
+## Key Features
+
+- **Dual Turbine Scale Simulation:**
+  - **Utility Wind (4.5 MW · 120 m Hub Height):** Evaluates grid-scale capacity factor, hub-height power density ($WPD_{120}$), crawler crane pad slope, 70 m+ blade transport logistics, and forest shear penalties.
+  - **Mid-Scale / Industrial (500 kW · 60 m Hub Height):** Models industrial park and self-consumption installations with lower crane access thresholds and stronger sensitivity to surface roughness.
+- **4 Interactive Cartographic Map Modes:**
+  - **Feasibility Score (0–100):** Wind power density base minus transparent crane-slope and surface-roughness deductions.
+  - **Mean Wind Speed ($V_{100}$ m/s):** 100 m AGL spatial wind-speed gradient.
+  - **Simple Payback (Years):** Estimated payback derived from capacity factor and civil/terrain cost multipliers.
+  - **Natural Land Cover / Biome:** Anatolian steppe, Aegean olive & maquis belt, Mediterranean pine, Black Sea temperate forest, coastal deltas, and alpine highlands.
+- **Multi-LOD Vector Cartography (5 Detail Tiers):**
+  - GPU-accelerated SVG Mercator projection with viewport-culled district borders, prevailing wind jet corridors (Etesian / Poyraz, Belen / Amik Pass, Aegean headlands), mountain ridges, rivers, lakes, and collision-free labels.
+- **Rankings, Comparison, Simulator & Methodology:**
+  - Full filterable ranking table across all 82 regions and 979 districts.
+  - Direct comparison view for any two provinces or districts across wind speed, power density, capacity factor, payback, and annual MWh output.
+  - Interactive **Wind Farm & LCOE Simulator** allowing custom turbine capacity, hub height, array size, CAPEX/OPEX, IRR/NPV cashflow break-even curve, and CSV export.
+  - Light (cartographic parchment) and dark modes with instant **TR / EN** language switching.
+
+---
+
+## Physics Model & Methodology
+
+Site metrics are computed using parametric REPA-calibrated wind anchors and terrain physics:
+
+1. **Hellman Wind Shear Power Law:**
+   $$v(h) = v_{100} \cdot \left(\frac{h}{100}\right)^{\alpha}$$
+   Extrapolates 100 m wind speed to 120 m and 60 m hub heights using biome-specific roughness length ($z_0 = 0.03\text{–}0.65\text{ m}$) and shear exponent ($\alpha = 0.13\text{–}0.25$).
+2. **Barometric Altitude Air Density Correction:**
+   $$\rho = 1.225 \cdot e^{-0.0001185 \cdot \text{elevation}}$$
+   Accounts for reduced air mass flow on high Anatolian plateaus (1,200–1,900 m).
+3. **Rayleigh ($k=2$) Wind Power Density:**
+   $$WPD = 0.5 \cdot \rho \cdot v^3 \cdot 1.909859$$
+4. **Transparent Feasibility Scoring:**
+   - **Verdict Tiers:** `82–100` Highly Suitable · `66–81` Feasible · `50–65` Conditional · `34–49` Marginal · `0–33` Low Viability.
+   - **Deductions:** Terrain slope penalty (crane pads & long-blade haulage above 4.5°) and aerodynamic roughness/forest penalty ($z_0$, $\alpha$).
+
+> **Disclaimer:** Designed for comparative screening and early-stage site exploration. Always confirm bankable yield with a 12-month met-mast/lidar campaign and local grid substation capacity prior to investment.
+
+---
+
+## Tech Stack
+
+- **Frontend:** React 19, TypeScript, Tailwind CSS v4
+- **Mapping & Projections:** `d3-geo`, `topojson-client`, custom SVG Mercator multi-LOD engine
+- **UI & Motion:** `lucide-react`, `motion`
+- **Build Tooling:** Vite
+
+---
+
+## Local Development
+
+```bash
+# Install dependencies
+npm install
+
+# Start development server (http://localhost:3000)
+npm run dev
+
+# Run TypeScript type check
+npm run lint
+
+# Run automated data integrity, physics & accuracy tests
+npm test
+
+# Build production bundle
+npm run build
+```
+
+---
+
+## Attribution & Third-Party Licenses
+
+- **Administrative boundaries:** [geoBoundaries](https://www.geoboundaries.org) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) and © OpenStreetMap contributors ([ODbL 1.0](https://opendatacommons.org/licenses/odbl/1.0/)).
+- **Physical hydrography (rivers & lakes):** [Natural Earth](https://www.naturalearthdata.com) (Public Domain).
+- See [`NOTICE`](NOTICE) for full third-party dataset license boundaries and personal brand asset terms.
+
+---
+
+## Legal Disclaimer, Non-Affiliation & Privacy
+
+- **Not Investment or Bankable Engineering Advice:** All outputs are exploratory parametric approximations and do not constitute financial advice or bankable engineering studies. See [`DISCLAIMER.md`](DISCLAIMER.md) for full terms and permitting caveats (EPDK, TEİAŞ, EIA/ÇED, SHGM aviation, Law No. 3573).
+- **No Official Affiliation:** This project is an independent open-source tool with no official affiliation with **ETKB (REPA), MGM, EPDK, TEİAŞ, TÜREB, DTU / Global Wind Atlas**, or the **TRNC Meteorology Department**.
+- **Privacy (GDPR / KVKK):** Runs 100% client-side with zero personal data collection, zero cookies, and zero tracking analytics.
+
+---
+
+## Author & License
+
+- **Author:** **Çağan Aydınoğlu** — [github.com/caganaydinoglu](https://github.com/caganaydinoglu)
+- **License:** Source code is released under the [MIT License](LICENSE). Third-party cartographic datasets and brand assets remain subject to [`NOTICE`](NOTICE).
