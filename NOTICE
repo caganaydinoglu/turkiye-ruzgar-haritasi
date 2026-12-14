@@ -1,0 +1,61 @@
+THIRD-PARTY DATA, ASSET & SOFTWARE NOTICES
+===========================================
+
+This repository ("Türkiye Rüzgar Atlası / Turkiye Wind Atlas") contains original
+source code and parametric modeling authored by Çağan Aydınoğlu, licensed under
+the MIT License (see LICENSE), alongside third-party open cartographic datasets
+and open-source software packages governed by their own respective licenses.
+
+1. Scope of MIT License vs. Third-Party Datasets
+------------------------------------------------
+The MIT License in the LICENSE file applies solely to the original application
+source code, styling, UI components, tests, documentation, and parametric wind
+calculation engine authored by Çağan Aydınoğlu. It does not supersede or alter
+the license terms of third-party datasets or assets listed below.
+
+2. Cartographic & Geographic Datasets (public/data/)
+----------------------------------------------------
+- Administrative Boundaries (provinces.json, districts.json, neighbors.json):
+  Derived from geoBoundaries (https://www.geoboundaries.org), Runfola et al.
+  (2020), licensed under Creative Commons Attribution 4.0 International
+  (CC BY 4.0), and OpenStreetMap (https://www.openstreetmap.org),
+  © OpenStreetMap contributors, available under the Open Database License
+  (ODbL 1.0: https://opendatacommons.org/licenses/odbl/1.0/).
+
+- Physical Hydrography (physical.json — rivers and lakes):
+  Derived from Natural Earth (https://www.naturalearthdata.com), dedicated to the
+  public domain.
+
+3. Author Brand & Personal Monogram Logos
+-----------------------------------------
+The personal monogram logo assets located in:
+  - public/assets/brand/logo-black.png
+  - public/assets/brand/logo-white.png
+are the personal visual marks of Çağan Aydınoğlu. While open-source forks under
+the MIT License may retain required copyright notices, the personal logo assets
+must not be used to imply endorsement by, or official association with,
+Çağan Aydınoğlu for modified or commercial derivative products without prior
+written permission.
+
+4. No Official Institutional Affiliation
+----------------------------------------
+This project is an independent, educational, and open-source analytical tool.
+It is NOT affiliated with, endorsed by, or an official publication of:
+  - Republic of Türkiye Ministry of Energy and Natural Resources (ETKB / REPA)
+  - Turkish State Meteorological Service (MGM)
+  - Energy Market Regulatory Authority (EPDK)
+  - Turkish Electricity Transmission Corporation (TEİAŞ)
+  - Turkish Wind Energy Association (TÜREB)
+  - DTU Wind Energy / Global Wind Atlas
+  - TRNC Meteorology Department
+
+All modeled wind speeds, power densities, capacity factors, feasibility scores,
+and payback estimates are synthetic parametric approximations derived from open
+climatological patterns and published physics equations—not proprietary or raw
+governmental telemetry.
+
+5. Open-Source Software Dependencies
+------------------------------------
+This application bundles or builds with open-source libraries including React,
+Vite, Tailwind CSS, TypeScript, d3-geo, topojson-client, lucide-react, and
+motion, each governed by its respective MIT, ISC, or BSD license.
