@@ -8,6 +8,8 @@
 
 🌐 **Language / Dil:** [Türkçe](README.md) | **English**
 
+🚀 **Live Demo:** [caganaydinoglu.github.io/turkiye-ruzgar-haritasi](https://caganaydinoglu.github.io/turkiye-ruzgar-haritasi/)
+
 An interactive cartographic wind-resource engineering and feasibility platform covering **all 81 provinces and 973 districts of Turkiye** alongside **6 districts of Northern Cyprus** (82 regions, 979 districts total). Compare hub-height wind speed, Rayleigh wind power density, terrain slope, surface roughness, air density, and estimated payback on a parchment-inspired multi-LOD map.
 
 ---

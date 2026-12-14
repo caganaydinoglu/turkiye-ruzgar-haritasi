@@ -8,6 +8,8 @@
 
 🌐 **Dil / Language:** **Türkçe** | [English](README.en.md)
 
+🚀 **Canlı Demo:** [caganaydinoglu.github.io/turkiye-ruzgar-haritasi](https://caganaydinoglu.github.io/turkiye-ruzgar-haritasi/)
+
 Türkiye'nin **81 ili ve 973 ilçesi** ile **Kuzey Kıbrıs'ın 6 ilçesi** (toplam 82 bölge, 979 ilçe) için rüzgar hızı, güç yoğunluğu, arazi eğimi, yüzey pürüzlülüğü, hava yoğunluğu ve geri dönüş süresi analizlerini interaktif bir kartografik harita üzerinde sunan mühendislik ve fizibilite uygulaması.
 
 ---
