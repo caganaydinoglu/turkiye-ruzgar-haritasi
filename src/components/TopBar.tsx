@@ -38,7 +38,7 @@ export function TopBar({
   ];
 
   return (
-    <header className="h-14 shrink-0 bg-[#FCFBF7] dark:bg-[#181F1D] border-b border-[#D8D0C1] dark:border-[#2E3834] px-4 lg:px-6 flex items-center justify-between gap-4 lg:gap-8 z-30">
+    <header className="min-h-14 lg:h-14 shrink-0 flex-wrap lg:flex-nowrap pt-2 lg:pt-0 bg-[#FCFBF7] dark:bg-[#181F1D] border-b border-[#D8D0C1] dark:border-[#2E3834] px-4 lg:px-6 flex items-center justify-between gap-4 lg:gap-8 z-30">
       {/* Zone 1: Single-line logo & brand wordmark */}
       <button
         type="button"
@@ -63,7 +63,7 @@ export function TopBar({
       </button>
 
       {/* Zone 2: Concise single-line navigation links */}
-      <nav className="flex items-center gap-5 lg:gap-7 overflow-x-auto" aria-label="Primary navigation">
+      <nav className="order-last w-full justify-between lg:order-none lg:w-auto lg:justify-start flex items-center gap-2 sm:gap-5 lg:gap-7 overflow-x-auto" aria-label="Primary navigation">
         {navItems.map((item) => {
           const isActive = activeView === item.id;
           return (
@@ -71,7 +71,7 @@ export function TopBar({
               key={item.id}
               type="button"
               onClick={() => onChangeView(item.id)}
-              className={`relative py-4 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B6B45] ${
+              className={`relative py-3 lg:py-4 text-[13px] sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B6B45] ${
                 isActive
                   ? 'text-[#1C2321] dark:text-[#ECE9E0] font-semibold'
                   : 'text-[#59635E] dark:text-[#9CA5A0] hover:text-[#1C2321] dark:hover:text-[#ECE9E0]'

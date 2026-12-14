@@ -75,7 +75,7 @@ export interface WindAnalysisResult {
 export interface ClimateAnchor {
   lon: number;
   lat: number;
-  v100: number; // m/s at 100 m AGL (REPA calibrated)
+  v100: number; // m/s at 100 m AGL (approximate, hand-entered)
   elev: number;
   slope: number;
   biome: BiomeType;
@@ -83,7 +83,7 @@ export interface ClimateAnchor {
   dirDeg: number; // prevailing wind azimuth (deg)
 }
 
-// 56 REPA-calibrated wind meteorological & terrain anchors across Turkiye & Northern Cyprus
+// Approximate, hand-entered wind & terrain reference points. Not measured or calibrated data.
 export const CLIMATE_ANCHORS: ClimateAnchor[] = [
   // Marmara & North Aegean (Etesian / Poyraz powerhouse)
   { lon: 26.41, lat: 40.15, v100: 8.15, elev: 135, slope: 4.8, biome: 'aegeanOlive', region: 'marmara', dirDeg: 35 }, // Çanakkale
@@ -156,7 +156,7 @@ export const CLIMATE_ANCHORS: ClimateAnchor[] = [
   { lon: 41.13, lat: 37.88, v100: 5.35, elev: 610, slope: 3.8, biome: 'semiAridPlain', region: 'southeasternAnatolia', dirDeg: 290 }, // Batman / Siirt
   { lon: 42.46, lat: 37.52, v100: 5.75, elev: 1220, slope: 11.8, biome: 'alpine', region: 'southeasternAnatolia', dirDeg: 275 }, // Şırnak
 
-  // Northern Cyprus (Global Wind Atlas calibrated: Karpaz & Beşparmak ridges vs calm Mesaoria)
+  // Northern Cyprus (approximate: Karpaz & Beşparmak ridges vs calm Mesaoria)
   { lon: 33.36, lat: 35.19, v100: 4.65, elev: 145, slope: 2.0, biome: 'mesaryaPlain', region: 'northernCyprus', dirDeg: 285 }, // Lefkoşa
   { lon: 33.88, lat: 35.14, v100: 5.35, elev: 45, slope: 1.6, biome: 'mesaryaPlain', region: 'northernCyprus', dirDeg: 265 }, // Gazimağusa
   { lon: 34.04, lat: 35.38, v100: 6.25, elev: 95, slope: 3.5, biome: 'mesaryaPlain', region: 'northernCyprus', dirDeg: 260 }, // İskele (Karpaz)
@@ -215,7 +215,7 @@ export const DISTRICT_OVERRIDES: Record<string, DistrictOverride> = {
   '10:balya': { vDelta: 0.30, slope: 6.4, biome: 'aegeanOlive', elev: 280 },
 
   // İzmir: Çeşme, Karaburun, Aliağa, Foça, Urla, Bergama (exposed coastal garrigue/peninsulas)
-  '35:çeşme': { vDelta: 1.05, slope: 3.8, biome: 'steppe', elev: 75 },
+  '35:çeşme': { vDelta: 1.05, slope: 3.8, biome: 'aegeanOlive', elev: 75 },
   '35:karaburun': { vDelta: 1.00, slope: 6.9, biome: 'aegeanOlive', elev: 240 },
   '35:foça': { vDelta: 0.55, slope: 4.6, biome: 'aegeanOlive', elev: 110 },
   '35:aliağa': { vDelta: 0.45, slope: 3.9, biome: 'aegeanOlive', elev: 105 },
@@ -414,15 +414,6 @@ function interpolateAnchors(lon: number, lat: number, regionHint?: GeoRegionKey)
   };
 }
 
-function deterministicHash(str: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return ((h >>> 0) % 1000) / 1000; // 0..1
-}
-
 export function computeCapacityFactor(vHub: number, airDensity: number): number {
   // Smooth IEC Class II/III Weibull/Rayleigh capacity factor curve with cut-in ~3.0 m/s, rated ~11.5 m/s
   const rhoFactor = Math.min(1.06, Math.max(0.82, airDensity / 1.225));
@@ -466,8 +457,6 @@ export function aggregateProvinceAnalysis(
   const slopeDeg = +avg((d) => d.slopeDeg).toFixed(1);
   const scoreUtility = Math.round(avg((d) => d.scoreUtility));
   const scoreCommercial = Math.round(avg((d) => d.scoreCommercial));
-  const paybackUtility = +avg((d) => d.paybackUtility).toFixed(1);
-  const paybackCommercial = +avg((d) => d.paybackCommercial).toFixed(1);
   const capacityFactorUtility = +avg((d) => d.capacityFactorUtility).toFixed(1);
   const capacityFactorCommercial = +avg((d) => d.capacityFactorCommercial).toFixed(1);
   const annualMwhUtility = Math.round(avg((d) => d.annualMwhUtility));
@@ -486,11 +475,16 @@ export function aggregateProvinceAnalysis(
     }
   }
 
+  const shearAlpha = +avg((d) => d.shearAlpha).toFixed(2);
+  const paybackInputs = { windSpeed100m, shearAlpha, airDensity, slopeDeg };
+  const paybackUtility = sitePayback(paybackInputs, DEFAULT_CONFIG);
+  const paybackCommercial = sitePayback(paybackInputs, { ...DEFAULT_CONFIG, ...COMMERCIAL_PRESET });
+
   return {
     ...base,
     biome: modalBiome,
     roughnessZ0: +avg((d) => d.roughnessZ0).toFixed(2),
-    shearAlpha: +avg((d) => d.shearAlpha).toFixed(2),
+    shearAlpha,
     iecClass: classifyIec(windSpeed120m),
     windSpeed100m,
     windSpeed120m,
@@ -521,6 +515,21 @@ export function aggregateProvinceAnalysis(
   };
 }
 
+// Beyond this the site never pays back within a turbine's life; shown as "30+".
+export const PAYBACK_CAP_YEARS = 30;
+
+export function formatPayback(years: number): string {
+  return years >= PAYBACK_CAP_YEARS ? `${PAYBACK_CAP_YEARS}+` : String(years);
+}
+
+// Simple payback from the simulator's default assumptions, so map and simulator agree.
+function sitePayback(site: PaybackInputs, config: WindFarmConfig): number {
+  const years = simulateWindFarm(site as WindAnalysisResult, config).simplePaybackYears;
+  return Math.min(PAYBACK_CAP_YEARS, years ?? PAYBACK_CAP_YEARS);
+}
+
+type PaybackInputs = Pick<WindAnalysisResult, 'windSpeed100m' | 'shearAlpha' | 'airDensity' | 'slopeDeg'>;
+
 export function analyzeLocation(params: {
   id: string;
   name: string;
@@ -534,11 +543,10 @@ export function analyzeLocation(params: {
   const isNorthernCyprus = provinceId === 'NCY';
   const regionKey: GeoRegionKey = PROV_REGION_MAP[provinceId] || 'centralAnatolia';
   const interp = interpolateAnchors(lon, lat, regionKey);
-  const jitter = deterministicHash(id) - 0.5; // -0.5 .. +0.5
 
-  let v100 = interp.v100 + jitter * 0.28;
-  let elevation = Math.max(10, Math.round(interp.elev + jitter * 90));
-  let slopeDeg = Math.max(0.9, +(interp.slope + jitter * 1.4).toFixed(1));
+  let v100 = interp.v100;
+  let elevation = Math.max(10, Math.round(interp.elev));
+  let slopeDeg = Math.max(0.9, +interp.slope.toFixed(1));
   let biome: BiomeType = interp.biome;
 
   if (isDistrict) {
@@ -609,15 +617,9 @@ export function analyzeLocation(params: {
   const verdictUtility = classifyVerdict(scoreUtility);
   const verdictCommercial = classifyVerdict(scoreCommercial);
 
-  // Simple Payback (years): CAPEX ~1.35M EUR/MW utility, ~1.55M EUR/MW commercial; net tariff & O&M
-  const paybackUtility = +Math.max(
-    3.6,
-    Math.min(15.5, 4.4 * (42 / Math.max(12, capacityFactorUtility)) + slopeDeductionUtility * 0.08)
-  ).toFixed(1);
-  const paybackCommercial = +Math.max(
-    4.0,
-    Math.min(16.5, 5.1 * (36 / Math.max(10, capacityFactorCommercial)) + slopeDeductionCommercial * 0.06)
-  ).toFixed(1);
+  const paybackInputs = { windSpeed100m: v100, shearAlpha: rough.alpha, airDensity, slopeDeg };
+  const paybackUtility = sitePayback(paybackInputs, DEFAULT_CONFIG);
+  const paybackCommercial = sitePayback(paybackInputs, { ...DEFAULT_CONFIG, ...COMMERCIAL_PRESET });
 
   const slopeClass: SlopeClass =
     slopeDeg < 3.5 ? 'flat' : slopeDeg < 8.0 ? 'gentle' : slopeDeg < 15.0 ? 'hilly' : 'steep';
@@ -798,10 +800,10 @@ export function getWindSpeedColor(v100: number): string {
 }
 
 export function getPaybackColor(years: number): string {
-  if (years <= 5.0) return '#1B6B45';
-  if (years <= 6.2) return '#4B8B63';
-  if (years <= 7.6) return '#9B998E';
-  if (years <= 9.5) return '#C2594B';
+  if (years <= 7.0) return '#1B6B45';
+  if (years <= 9.0) return '#4B8B63';
+  if (years <= 12.0) return '#9B998E';
+  if (years <= 18.0) return '#C2594B';
   return '#982727';
 }
 
@@ -895,6 +897,19 @@ export interface WindFarmConfig {
   discountRatePct: number;
   projectLifeYears: number;
 }
+
+export const DEFAULT_CONFIG: WindFarmConfig = {
+  turbineCount: 6,
+  ratedPowerMw: 4.5,
+  hubHeightM: 120,
+  capexPerMwUsd: 1_350_000,
+  opexPctPerYear: 2.5,
+  tariffUsdPerMwh: 72,
+  discountRatePct: 8.5,
+  projectLifeYears: 25,
+};
+
+export const COMMERCIAL_PRESET = { ratedPowerMw: 0.5, hubHeightM: 60, capexPerMwUsd: 1_550_000 };
 
 export interface WindFarmCashflowPoint {
   year: number;

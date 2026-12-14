@@ -5,6 +5,7 @@ import type { AtlasDataset } from '../data/useGeoData';
 import {
   formatBiomeLabel,
   getActivePayback,
+  formatPayback,
   getActivePowerDensity,
   getActiveScore,
   getActiveVerdict,
@@ -322,7 +323,7 @@ export function RankingsView({
                         {item.slopeDeg}°
                       </td>
                       <td className="py-2.5 px-3 text-right font-mono-tabular text-[#1C2321] dark:text-[#ECE9E0]">
-                        {getActivePayback(item, scale)} {t.unitYears}
+                        {formatPayback(getActivePayback(item, scale))} {t.unitYears}
                       </td>
                       <td className="py-2.5 px-3 text-right font-mono-tabular font-semibold text-[#1C2321] dark:text-[#ECE9E0]">
                         {getActiveScore(item, scale)}

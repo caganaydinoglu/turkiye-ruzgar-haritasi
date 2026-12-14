@@ -24,6 +24,7 @@ import {
   getPaybackColor,
   getWindSpeedColor,
   simulateWindFarm,
+  DEFAULT_CONFIG,
 } from '../src/data/windEngine.ts';
 import { translations } from '../src/i18n/translations.ts';
 
@@ -106,8 +107,8 @@ test('All 979 districts and 82 aggregated provinces produce finite, bounded metr
     assert.ok(Number.isFinite(r.windPowerDensity100m) && r.windPowerDensity100m > 50);
     assert.ok(Number.isFinite(r.scoreUtility) && r.scoreUtility >= 12 && r.scoreUtility <= 98);
     assert.ok(Number.isFinite(r.scoreCommercial) && r.scoreCommercial >= 14 && r.scoreCommercial <= 97);
-    assert.ok(r.paybackUtility >= 3.6 && r.paybackUtility <= 15.5);
-    assert.ok(r.paybackCommercial >= 4.0 && r.paybackCommercial <= 16.5);
+    assert.ok(r.paybackUtility > 0 && r.paybackUtility <= 30);
+    assert.ok(r.paybackCommercial > 0 && r.paybackCommercial <= 30);
     assert.ok(r.capacityFactorUtility >= 8.5 && r.capacityFactorUtility <= 54.0);
     assert.ok(r.annualMwhUtility > r.annualMwhCommercial);
     assert.equal(r.verdictUtility, classifyVerdict(r.scoreUtility));
@@ -277,4 +278,17 @@ test('Custom wind farm simulator models hub shear, array wake, terrain CAPEX, LC
   assert.equal(farmCesme.yearlyCashflows[0].cumulativeNominalUsd, -farmCesme.totalCapexUsd);
   const lastDisc = farmCesme.yearlyCashflows[farmCesme.yearlyCashflows.length - 1].cumulativeDiscountedUsd;
   assert.ok(Math.abs(lastDisc - farmCesme.npvUsd) < 250);
+});
+
+test('Map payback matches the simulator default for the same site', () => {
+  const site = analyzeLocation({
+    id: 'TR-35-CESME',
+    name: 'Çeşme',
+    provinceId: '35',
+    provinceName: 'İzmir',
+    isDistrict: true,
+    lon: 26.37,
+    lat: 38.32,
+  });
+  assert.equal(site.paybackUtility, simulateWindFarm(site, DEFAULT_CONFIG).simplePaybackYears);
 });

@@ -160,7 +160,7 @@ export const translations: Record<Lang, TranslationDict> = {
     resetView: 'Türkiye Görünümüne Dön',
     selectPromptTitle: 'Bir İl veya İlçe Seçin',
     selectPromptBody:
-      'Harita üzerinden bir il seçin veya yakınlaşarak ilçe bazlı analizleri inceleyin. Her bölge için 100 m / göbek yüksekliği rüzgar hızı, rüzgar güç yoğunluğu (W/m²), hava yoğunluğu, vinç/eğim kısıtları ve amortisman hesaplarını görüntüleyin.',
+      'Harita üzerinden bir il seçin veya yakınlaşarak ilçe bazlı analizleri inceleyin. Her bölge için 100 m / göbek yüksekliği rüzgar hızı, rüzgar güç yoğunluğu (W/m²), hava yoğunluğu, vinç/eğim kısıtları ve amortisman hesaplarını görüntüleyin. Değerler saha ölçümü değil, model tahminidir.',
     provinceSummary: 'İl Geneli Rüzgar Özeti',
     districtAnalysis: 'İlçe Bazlı RES Analizi',
     backToProvince: 'İl Görünümüne Dön',
@@ -281,7 +281,7 @@ export const translations: Record<Lang, TranslationDict> = {
     resetView: 'Reset Map',
     selectPromptTitle: 'Select a Province or District',
     selectPromptBody:
-      'Click any province on the map, or zoom in to inspect individual districts. Examine 100 m and hub-height wind speed, wind power density (W/m²), air density, crane access slope, and payback horizon.',
+      'Click any province on the map, or zoom in to inspect individual districts. Examine 100 m and hub-height wind speed, wind power density (W/m²), air density, crane access slope, and payback horizon. Values are model estimates, not site measurements.',
     provinceSummary: 'Province Wind Overview',
     districtAnalysis: 'District-Level Wind Feasibility',
     backToProvince: 'Back to Province',

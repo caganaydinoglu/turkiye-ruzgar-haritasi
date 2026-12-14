@@ -7,6 +7,7 @@ import {
   getActiveGenerationMwh,
   getActiveHubSpeed,
   getActivePayback,
+  formatPayback,
   getActivePowerDensity,
   getActiveScore,
   getActiveVerdict,
@@ -246,7 +247,7 @@ export function CompareView({
                   <td className="py-3 px-4 text-[#59635E] dark:text-[#9CA5A0]">{t.metricPayback}</td>
                   {items.map((item) => (
                     <td key={item.id} className="py-3 px-4 font-mono-tabular font-semibold text-[#1C2321] dark:text-[#ECE9E0]">
-                      {getActivePayback(item, scale)} {t.unitYears}
+                      {formatPayback(getActivePayback(item, scale))} {t.unitYears}
                     </td>
                   ))}
                 </tr>

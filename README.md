@@ -22,13 +22,13 @@ Türkiye'nin **81 ili ve 973 ilçesi** ile **Kuzey Kıbrıs'ın 6 ilçesi** (top
 - **4 Farklı Harita Katmanı (Görünüm Modu):**
   - **RES Uygunluk Puanı (0–100):** Rüzgar enerjisi taban puanı ile arazi eğimi ve yüzey pürüzlülüğü kesintilerinden oluşan net fizibilite skoru.
   - **Rüzgar Hızı ($V_{100}$ m/s):** 100 m yükseklikteki ortalama rüzgar hızı gradyanı.
-  - **Geri Dönüş Süresi (Yıl):** Kapasite faktörü ve arazi/vinç kurulum çarpanlarına göre tahmini amortisman süresi.
+  - **Geri Dönüş Süresi (Yıl):** Simülatörün varsayılan yatırım, işletme ve satış fiyatı kabulleriyle hesaplanan tahmini basit geri dönüş süresi.
   - **Doğal Arazi / Biyom:** Bozkır, Ege zeytinlik/maki, Akdeniz kızılçam, Karadeniz nemli ormanı, kıyı deltası ve yüksek alpin çayır dokuları.
 - **Çok Seviyeli Kartografik Harita (5 LOD Katmanı):**
   - GPU hızlandırmalı SVG Mercator projeksiyonu, yakınlaştırmaya duyarlı ilçe sınırları, hakim rüzgar koridorları (Poyraz, Etesian, Belen/Amik, Akdeniz), dağ sırtları, akarsular, göller ve çakışmasız etiket yerleştirme.
 - **Sıralamalar, Karşılaştırma, Simülatör ve Metodoloji:**
   - 82 bölge ve 979 ilçe arasında bölge/karar/puan filtrelemeli tam sıralama tablosu.
-  - İki il veya ilçeyi rüzgar hızı, WPD, kapasite faktörü, geri dönüş süresi ve yıllık MWh üretimi açısından yan yana kıyaslama ekranı.
+  - En fazla dört il veya ilçeyi rüzgar hızı, WPD, kapasite faktörü, geri dönüş süresi ve yıllık MWh üretimi açısından yan yana kıyaslama ekranı.
   - Seçili saha için özel türbin gücü, göbek yüksekliği, adet, CAPEX/OPEX, LCOE, IRR, başabaş nakit akışı grafiği ve CSV dışa aktarım destekli **Santral Simülatörü**.
   - Açık ve koyu (parşömen & gece kartografyası) tema desteği, **TR / EN** anlık dil değişimi.
 
@@ -36,7 +36,7 @@ Türkiye'nin **81 ili ve 973 ilçesi** ile **Kuzey Kıbrıs'ın 6 ilçesi** (top
 
 ## Fiziksel Model ve Metodoloji
 
-Modelleme, REPA referans rüzgar koridorları ve Türkiye topografyası esas alınarak aşağıdaki fiziksel bağıntılarla çalışır:
+Modelleme, elle girilmiş yaklaşık referans noktaları arasında enterpolasyon yapar ve aşağıdaki fiziksel bağıntıları kullanır. Değerler ölçüm ya da kalibre edilmiş veri değildir:
 
 1. **Hellman Dikey Rüzgar Kayması:**
    $$v(h) = v_{100} \cdot \left(\frac{h}{100}\right)^{\alpha}$$
@@ -125,13 +125,13 @@ An interactive cartographic wind-resource engineering and feasibility platform c
 - **4 Interactive Cartographic Map Modes:**
   - **Feasibility Score (0–100):** Wind power density base minus transparent crane-slope and surface-roughness deductions.
   - **Mean Wind Speed ($V_{100}$ m/s):** 100 m AGL spatial wind-speed gradient.
-  - **Simple Payback (Years):** Estimated payback derived from capacity factor and civil/terrain cost multipliers.
+  - **Simple Payback (Years):** Estimated simple payback using the simulator's default CAPEX, OPEX and tariff assumptions.
   - **Natural Land Cover / Biome:** Anatolian steppe, Aegean olive & maquis belt, Mediterranean pine, Black Sea temperate forest, coastal deltas, and alpine highlands.
 - **Multi-LOD Vector Cartography (5 Detail Tiers):**
   - GPU-accelerated SVG Mercator projection with viewport-culled district borders, prevailing wind jet corridors (Etesian / Poyraz, Belen / Amik Pass, Aegean headlands), mountain ridges, rivers, lakes, and collision-free labels.
 - **Rankings, Comparison, Simulator & Methodology:**
   - Full filterable ranking table across all 82 regions and 979 districts.
-  - Direct comparison view for any two provinces or districts across wind speed, power density, capacity factor, payback, and annual MWh output.
+  - Direct comparison view for up to four provinces or districts across wind speed, power density, capacity factor, payback, and annual MWh output.
   - Interactive **Wind Farm & LCOE Simulator** allowing custom turbine capacity, hub height, array size, CAPEX/OPEX, IRR/NPV cashflow break-even curve, and CSV export.
   - Light (cartographic parchment) and dark modes with instant **TR / EN** language switching.
 
@@ -139,7 +139,7 @@ An interactive cartographic wind-resource engineering and feasibility platform c
 
 ## Physics Model & Methodology
 
-Site metrics are computed using parametric REPA-calibrated wind anchors and terrain physics:
+Site metrics are interpolated from approximate, hand-entered reference points and combined with the relations below. They are not measured or calibrated data:
 
 1. **Hellman Wind Shear Power Law:**
    $$v(h) = v_{100} \cdot \left(\frac{h}{100}\right)^{\alpha}$$

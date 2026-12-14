@@ -5,6 +5,8 @@ import type { AtlasDataset } from '../data/useGeoData';
 import {
   formatBiomeLabel,
   simulateWindFarm,
+  DEFAULT_CONFIG,
+  COMMERCIAL_PRESET,
   type WindAnalysisResult,
   type WindFarmConfig,
 } from '../data/windEngine';
@@ -16,17 +18,6 @@ interface SimulatorViewProps {
   initialLocationId: string | null;
   onInspectOnMap: (item: WindAnalysisResult) => void;
 }
-
-const DEFAULT_CONFIG: WindFarmConfig = {
-  turbineCount: 6,
-  ratedPowerMw: 4.5,
-  hubHeightM: 120,
-  capexPerMwUsd: 1_350_000,
-  opexPctPerYear: 2.5,
-  tariffUsdPerMwh: 72,
-  discountRatePct: 8.5,
-  projectLifeYears: 25,
-};
 
 function formatCurrencyCompact(valUsd: number, lang: Lang): string {
   const abs = Math.abs(valUsd);
@@ -373,7 +364,7 @@ export function SimulatorView({
                 {[
                   {
                     label: '500 kW · 60m',
-                    patch: { ratedPowerMw: 0.5, hubHeightM: 60, capexPerMwUsd: 1_550_000 },
+                    patch: COMMERCIAL_PRESET,
                   },
                   {
                     label: '4.5 MW · 120m',

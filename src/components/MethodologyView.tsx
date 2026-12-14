@@ -49,14 +49,14 @@ export function MethodologyView({ t, lang }: MethodologyViewProps) {
     lang === 'tr'
       ? [
           { range: '82 – 100', label: 'Çok Uygun', color: '#1B6B45', desc: 'Yüksek rüzgar hızı (genellikle ≥7,6 m/s @ 100 m), açık sırt veya kıyı koridoru ve düşük pürüzlülük. Birincil öncelikli RES yatırım bölgeleri.' },
-          { range: '66 – 81', label: 'Mantıklı Yatırım', color: '#4B8B63', desc: 'Güçlü rüzgar güç yoğunluğu ve cazip geri dönüş (5,1–6,5 yıl). Küçük eğim veya arazi kısıtları mikro-yerleşimle yönetilebilir.' },
+          { range: '66 – 81', label: 'Mantıklı Yatırım', color: '#4B8B63', desc: 'Güçlü rüzgar güç yoğunluğu ve cazip geri dönüş (yaklaşık 7–9 yıl). Küçük eğim veya arazi kısıtları mikro-yerleşimle yönetilebilir.' },
           { range: '50 – 65', label: 'Koşullu Uygun', color: '#9B998E', desc: 'Orta rüzgar rejimi veya dik yamaç/orman pürüzlülüğü etkisi. Yalnızca yerel sırt tepelerinde direk ölçümü sonrası değerlendirilebilir.' },
           { range: '34 – 49', label: 'Sınırlı (Mikro/Özel)', color: '#C2594B', desc: 'Düşük yıllık ortalama rüzgar (<5,8 m/s) veya yüksek vinç/orman maliyeti nedeniyle büyük ölçekli RES yerine öz tüketim/hibrit önerilir.' },
           { range: '0 – 33', label: 'Düşük Verim', color: '#982727', desc: 'Korunaklı vadi içi düşük rüzgar (<5,2 m/s), yoğun orman pürüzlülüğü ve dik dağlık erişim nedeniyle ticari RES ekonomik değildir.' },
         ]
       : [
           { range: '82 – 100', label: 'Highly Suitable', color: '#1B6B45', desc: 'Strong wind resource (typically ≥7.6 m/s @ 100 m), open coastal or ridge corridor, and low roughness. Tier-1 wind farm zones.' },
-          { range: '66 – 81', label: 'Feasible', color: '#4B8B63', desc: 'Solid power density and attractive payback (5.1–6.5 yrs). Minor terrain or land-cover hurdles are manageable via micro-siting.' },
+          { range: '66 – 81', label: 'Feasible', color: '#4B8B63', desc: 'Solid power density and attractive payback (about 7–9 yrs). Minor terrain or land-cover hurdles are manageable via micro-siting.' },
           { range: '50 – 65', label: 'Conditional', color: '#9B998E', desc: 'Moderate wind speed or notable slope/forest roughness penalties. Viable only on vetted local ridgelines after lidar verification.' },
           { range: '34 – 49', label: 'Marginal (Mid-Scale)', color: '#C2594B', desc: 'Modest mean wind (<5.8 m/s) or high crane/forestry costs make utility farms weak; consider localized commercial or hybrid setups.' },
           { range: '0 – 33', label: 'Low Viability', color: '#982727', desc: 'Sheltered valley winds (<5.2 m/s), heavy forest turbulence, and steep mountain slopes render commercial wind uneconomical.' },

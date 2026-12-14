@@ -9,6 +9,7 @@ import {
   getActiveGenerationMwh,
   getActiveHubSpeed,
   getActivePayback,
+  formatPayback,
   getActivePowerDensity,
   getActiveScore,
   getActiveVerdict,
@@ -352,7 +353,7 @@ export function AnalysisSidebar({
                       </div>
                       <div className="text-[11px] text-[#767E79] dark:text-[#8E9893] pl-6 font-mono-tabular">
                         {prov.windSpeed100m.toFixed(1)} m/s · {getActivePowerDensity(prov, scale)} W/m² ·{' '}
-                        {getActivePayback(prov, scale)} {t.unitYears}
+                        {formatPayback(getActivePayback(prov, scale))} {t.unitYears}
                       </div>
                     </div>
                     <span className="font-mono-tabular text-xs font-semibold text-[#1B6B45] dark:text-[#4CD38A] shrink-0">
@@ -527,7 +528,7 @@ export function AnalysisSidebar({
               <div className="p-3">
                 <div className="text-[11px] text-[#767E79] dark:text-[#8E9893]">{t.metricPayback}</div>
                 <div className="font-mono-tabular text-base font-semibold text-[#1C2321] dark:text-[#ECE9E0] mt-0.5">
-                  {getActivePayback(activeItem, scale)}{' '}
+                  {formatPayback(getActivePayback(activeItem, scale))}{' '}
                   <span className="text-[11px] font-normal text-[#59635E] dark:text-[#8E9893]">{t.unitYears}</span>
                 </div>
               </div>
@@ -724,7 +725,7 @@ export function AnalysisSidebar({
                             {dist.name}
                           </div>
                           <div className="text-[11px] font-mono-tabular text-[#767E79] dark:text-[#8E9893]">
-                            {dist.windSpeed100m.toFixed(1)} m/s · {dist.slopeDeg}° · {getActivePayback(dist, scale)}{' '}
+                            {dist.windSpeed100m.toFixed(1)} m/s · {dist.slopeDeg}° · {formatPayback(getActivePayback(dist, scale))}{' '}
                             {t.unitYears}
                           </div>
                         </div>

@@ -25,6 +25,7 @@ import {
 } from '../data/mapViewport';
 import {
   getActivePayback,
+  formatPayback,
   getActivePowerDensity,
   getActiveScore,
   getActiveVerdict,
@@ -847,11 +848,11 @@ export function TurkeyWindMap({
     }
     if (mapMode === 'payback') {
       return [
-        { color: '#1B6B45', label: `≤ 5.0 ${t.unitYears}` },
-        { color: '#4B8B63', label: `5.1–6.2 ${t.unitYears}` },
-        { color: '#9B998E', label: `6.3–7.6 ${t.unitYears}` },
-        { color: '#C2594B', label: `7.7–9.5 ${t.unitYears}` },
-        { color: '#982727', label: `> 9.5 ${t.unitYears}` },
+        { color: '#1B6B45', label: `≤ 7.0 ${t.unitYears}` },
+        { color: '#4B8B63', label: `7.1–9.0 ${t.unitYears}` },
+        { color: '#9B998E', label: `9.1–12 ${t.unitYears}` },
+        { color: '#C2594B', label: `12.1–18 ${t.unitYears}` },
+        { color: '#982727', label: `> 18 ${t.unitYears}` },
       ];
     }
     return [
@@ -1086,7 +1087,7 @@ export function TurkeyWindMap({
               <span className="text-right">{getActivePowerDensity(hoveredItem, scale)} W/m²</span>
               <span className="text-[#C2C7C4]">{t.colPayback}:</span>
               <span className="text-right">
-                {getActivePayback(hoveredItem, scale)} {t.unitYears}
+                {formatPayback(getActivePayback(hoveredItem, scale))} {t.unitYears}
               </span>
               <span className="text-[#C2C7C4]">{t.metricScore}:</span>
               <span className="text-right font-semibold">
