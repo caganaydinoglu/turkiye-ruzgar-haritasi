@@ -25,6 +25,7 @@ import {
   getWindSpeedColor,
   simulateWindFarm,
   DEFAULT_CONFIG,
+  formatPct,
 } from '../src/data/windEngine.ts';
 import { translations } from '../src/i18n/translations.ts';
 
@@ -291,4 +292,9 @@ test('Map payback matches the simulator default for the same site', () => {
     lat: 38.32,
   });
   assert.equal(site.paybackUtility, simulateWindFarm(site, DEFAULT_CONFIG).simplePaybackYears);
+});
+
+test('Percent sign follows the language convention', () => {
+  assert.equal(formatPct(44.8, 'tr'), '%44.8');
+  assert.equal(formatPct(44.8, 'en'), '44.8%');
 });

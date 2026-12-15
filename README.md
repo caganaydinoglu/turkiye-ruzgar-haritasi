@@ -132,18 +132,18 @@ npm run build
 An interactive cartographic wind-resource engineering and feasibility platform covering **all 81 provinces and 973 districts of Turkiye** alongside **6 districts of Northern Cyprus** (82 regions, 979 districts total). Compare hub-height wind speed, Rayleigh wind power density, terrain slope, surface roughness, air density, and estimated payback on a parchment-inspired multi-LOD map.
 
 <p align="center">
-  <img src="docs/screenshots/map.png" alt="Turkiye wind speed map" width="100%" />
+  <img src="docs/screenshots/map-en.png" alt="Turkiye wind speed map" width="100%" />
 </p>
 
 <table>
   <tr>
-    <td width="33%"><img src="docs/screenshots/simulator.png" alt="Turbine and wind farm simulator" /></td>
-    <td width="33%"><img src="docs/screenshots/rankings.png" alt="Province and district rankings" /></td>
-    <td width="33%"><img src="docs/screenshots/compare.png" alt="Four-region comparison" /></td>
+    <td width="33%"><img src="docs/screenshots/simulator-en.png" alt="Turbine and wind farm simulator" /></td>
+    <td width="33%"><img src="docs/screenshots/rankings-en.png" alt="Province and district rankings" /></td>
+    <td width="33%"><img src="docs/screenshots/compare-en.png" alt="Four-region comparison" /></td>
   </tr>
 </table>
 
-*Screenshots: map, simulator, rankings and comparison (Turkish interface).*
+*Screenshots: map, simulator, rankings and comparison.*
 
 ---
 

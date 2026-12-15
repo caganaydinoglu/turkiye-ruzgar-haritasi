@@ -521,6 +521,11 @@ export function aggregateProvinceAnalysis(
 // Beyond this the site never pays back within a turbine's life; shown as "30+".
 export const PAYBACK_CAP_YEARS = 30;
 
+// Turkish writes the percent sign first (%45), English last (45%).
+export function formatPct(value: number | string, lang: Lang): string {
+  return lang === 'tr' ? `%${value}` : `${value}%`;
+}
+
 export function formatPayback(years: number): string {
   return years >= PAYBACK_CAP_YEARS ? `${PAYBACK_CAP_YEARS}+` : String(years);
 }

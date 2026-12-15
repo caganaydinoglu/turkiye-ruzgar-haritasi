@@ -2,6 +2,7 @@ import { MapPin, X } from 'lucide-react';
 import type { Lang, TranslationDict } from '../i18n/translations';
 import type { AtlasDataset } from '../data/useGeoData';
 import {
+  formatPct,
   formatBiomeLabel,
   getActiveCapacityFactor,
   getActiveGenerationMwh,
@@ -231,7 +232,7 @@ export function CompareView({
                   <td className="py-3 px-4 text-[#59635E] dark:text-[#9CA5A0]">{t.metricCapacityFactor}</td>
                   {items.map((item) => (
                     <td key={item.id} className="py-3 px-4 font-mono-tabular text-[#1C2321] dark:text-[#ECE9E0]">
-                      %{getActiveCapacityFactor(item, scale)}
+                      {formatPct(getActiveCapacityFactor(item, scale), lang)}
                     </td>
                   ))}
                 </tr>

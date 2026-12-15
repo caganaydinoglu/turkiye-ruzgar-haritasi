@@ -4,6 +4,7 @@ import type { Lang, TranslationDict } from '../i18n/translations';
 import type { AtlasDataset } from '../data/useGeoData';
 import type { MapLayerToggles } from './TurkeyWindMap';
 import {
+  formatPct,
   formatBiomeLabel,
   getActiveCapacityFactor,
   getActiveGenerationMwh,
@@ -548,7 +549,7 @@ export function AnalysisSidebar({
               <div className="p-3">
                 <div className="text-[11px] text-[#767E79] dark:text-[#8E9893]">{t.metricCapacityFactor}</div>
                 <div className="font-mono-tabular text-sm font-semibold text-[#1C2321] dark:text-[#ECE9E0] mt-0.5">
-                  %{getActiveCapacityFactor(activeItem, scale)} · {activeItem.airDensity}{' '}
+                  {formatPct(getActiveCapacityFactor(activeItem, scale), lang)} · {activeItem.airDensity}{' '}
                   <span className="text-[10px] font-normal text-[#59635E] dark:text-[#8E9893]">kg/m³</span>
                 </div>
               </div>

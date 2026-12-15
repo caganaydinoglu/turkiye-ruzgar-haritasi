@@ -3,6 +3,7 @@ import { Download, MapPin, RotateCcw, Search } from 'lucide-react';
 import type { Lang, TranslationDict } from '../i18n/translations';
 import type { AtlasDataset } from '../data/useGeoData';
 import {
+  formatPct,
   formatBiomeLabel,
   simulateWindFarm,
   DEFAULT_CONFIG,
@@ -446,7 +447,7 @@ export function SimulatorView({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
                 <SliderRow
                   label="OPEX"
-                  valueDisplay={`%${config.opexPctPerYear.toFixed(1)}`}
+                  valueDisplay={formatPct(config.opexPctPerYear.toFixed(1), lang)}
                   min={1.5}
                   max={4.5}
                   step={0.1}
@@ -455,7 +456,7 @@ export function SimulatorView({
                 />
                 <SliderRow
                   label="WACC"
-                  valueDisplay={`%${config.discountRatePct.toFixed(1)}`}
+                  valueDisplay={formatPct(config.discountRatePct.toFixed(1), lang)}
                   min={4.0}
                   max={15.0}
                   step={0.5}
@@ -543,7 +544,7 @@ export function SimulatorView({
                     sim.npvUsd >= 0 ? 'text-[#1B6B45] dark:text-[#4CD38A]' : 'text-[#C2594B] dark:text-[#F87171]'
                   }`}
                 >
-                  {sim.irrPct !== null ? `%${sim.irrPct}` : '—'}
+                  {sim.irrPct !== null ? formatPct(sim.irrPct, lang) : '—'}
                 </div>
                 <div className="text-[11px] font-mono-tabular text-[#59635E] dark:text-[#9CA5A0] mt-0.5">
                   NPV {formatCurrencyCompact(sim.npvUsd, lang)}
@@ -583,7 +584,7 @@ export function SimulatorView({
                     {lang === 'tr' ? 'Dizi Gölgeleme (Wake)' : 'Array Wake Loss'}
                   </div>
                   <div className="font-mono-tabular font-semibold text-[#1C2321] dark:text-[#ECE9E0] mt-0.5">
-                    -{sim.wakeLossPct}% ({lang === 'tr' ? 'Brüt' : 'Gross'} %{sim.grossCapacityFactorPct})
+                    -{formatPct(sim.wakeLossPct, lang)} ({lang === 'tr' ? 'Brüt' : 'Gross'} {formatPct(sim.grossCapacityFactorPct, lang)})
                   </div>
                 </div>
                 <div>
