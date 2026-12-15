@@ -414,12 +414,15 @@ function interpolateAnchors(lon: number, lat: number, regionHint?: GeoRegionKey)
   };
 }
 
+// Turkiye's operating fleet averaged roughly 30% in 2025; the best sites reach the low 40s.
+export const MAX_CAPACITY_FACTOR_PCT = 45.0;
+
 export function computeCapacityFactor(vHub: number, airDensity: number): number {
   // Smooth IEC Class II/III Weibull/Rayleigh capacity factor curve with cut-in ~3.0 m/s, rated ~11.5 m/s
   const rhoFactor = Math.min(1.06, Math.max(0.82, airDensity / 1.225));
   const rawCf = 0.56 / (1 + Math.exp(-(vHub - 6.35) / 1.38));
   const netCf = rawCf * 0.94 * rhoFactor; // array wake + availability 94%
-  return Math.max(8.5, Math.min(54.0, +(netCf * 100).toFixed(1)));
+  return Math.max(8.5, Math.min(MAX_CAPACITY_FACTOR_PCT, +(netCf * 100).toFixed(1)));
 }
 
 export function classifyVerdict(score: number): VerdictKey {

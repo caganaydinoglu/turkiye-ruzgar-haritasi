@@ -109,7 +109,7 @@ test('All 979 districts and 82 aggregated provinces produce finite, bounded metr
     assert.ok(Number.isFinite(r.scoreCommercial) && r.scoreCommercial >= 14 && r.scoreCommercial <= 97);
     assert.ok(r.paybackUtility > 0 && r.paybackUtility <= 30);
     assert.ok(r.paybackCommercial > 0 && r.paybackCommercial <= 30);
-    assert.ok(r.capacityFactorUtility >= 8.5 && r.capacityFactorUtility <= 54.0);
+    assert.ok(r.capacityFactorUtility >= 8.5 && r.capacityFactorUtility <= 45.0);
     assert.ok(r.annualMwhUtility > r.annualMwhCommercial);
     assert.equal(r.verdictUtility, classifyVerdict(r.scoreUtility));
     assert.equal(r.verdictCommercial, classifyVerdict(r.scoreCommercial));

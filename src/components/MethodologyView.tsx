@@ -203,8 +203,8 @@ export function MethodologyView({ t, lang }: MethodologyViewProps) {
               </div>
               <p>
                 {lang === 'tr'
-                  ? 'Paylaşılan rüzgar hızı, kapasite faktörü, MWh üretimi, uygunluk puanı ve amortisman süreleri yalnızca bilgilendirme ve ön tarama amaçlı parametrik model çıktılarıdır. Yatırım tavsiyesi veya gelir taahhüdü niteliği taşımaz; nihai yatırım öncesi IEC 61400 uyumlu en az 12 aylık direk/lidar ölçümü şarttır.'
-                  : 'All wind speeds, capacity factors, MWh yields, feasibility scores, and payback years are parametric screening estimates for educational and exploratory use only. They do not constitute financial advice or bankable engineering studies; IEC 61400 compliant 12-month met-mast/lidar measurements are mandatory before financing.'}
+                  ? 'Paylaşılan rüzgar hızı, kapasite faktörü, MWh üretimi, uygunluk puanı ve amortisman süreleri yalnızca bilgilendirme ve ön tarama amaçlı parametrik model çıktılarıdır. Yatırım tavsiyesi veya gelir taahhüdü niteliği taşımaz; nihai yatırım öncesi IEC 61400 uyumlu en az 12 aylık direk/lidar ölçümü şarttır. Rüzgar hızları il ortalaması değil, rüzgar enerjisi için elverişli sahaları temsil eder; ayrıntı için docs/VALIDATION.md dosyasına bakın.'
+                  : 'All wind speeds, capacity factors, MWh yields, feasibility scores, and payback years are parametric screening estimates for educational and exploratory use only. They do not constitute financial advice or bankable engineering studies; IEC 61400 compliant 12-month met-mast/lidar measurements are mandatory before financing. Wind speeds represent wind-favourable sites, not province-wide averages; see docs/VALIDATION.md.'}
               </p>
             </div>
             <div className="space-y-1.5">
