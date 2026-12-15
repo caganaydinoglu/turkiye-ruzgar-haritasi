@@ -1,4 +1,5 @@
-import { Github, Moon, Sun } from 'lucide-react';
+import { useState } from 'react';
+import { Check, Github, Link2, Moon, Sun } from 'lucide-react';
 import type { Lang, TranslationDict } from '../i18n/translations';
 
 export type AppView = 'map' | 'rankings' | 'compare' | 'simulator' | 'methodology';
@@ -26,6 +27,22 @@ export function TopBar({
   compareCount,
   onResetMap,
 }: TopBarProps) {
+  const [copied, setCopied] = useState(false);
+  const shareLabel = copied
+    ? lang === 'tr' ? 'Bağlantı kopyalandı' : 'Link copied'
+    : lang === 'tr' ? 'Bağlantıyı kopyala' : 'Copy link';
+
+  const copyLink = async () => {
+    const url = window.location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      window.prompt(lang === 'tr' ? 'Bağlantıyı kopyalayın:' : 'Copy this link:', url);
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2000);
+  };
+
   const navItems: { id: AppView; label: string }[] = [
     { id: 'map', label: t.navMap },
     { id: 'rankings', label: t.navRankings },
@@ -102,6 +119,15 @@ export function TopBar({
           <Github className="w-3.5 h-3.5 shrink-0" />
           <span className="hidden xl:inline">Çağan Aydınoğlu</span>
         </a>
+        <button
+          type="button"
+          onClick={copyLink}
+          title={shareLabel}
+          aria-label={shareLabel}
+          className="p-1.5 text-[#4C5652] dark:text-[#CBD3CE] border border-[#D8D0C1] dark:border-[#2E3834] rounded hover:bg-[#EBE5D8] dark:hover:bg-[#222B28] hover:text-[#1C2321] dark:hover:text-[#ECE9E0] transition-colors shrink-0 cursor-pointer"
+        >
+          {copied ? <Check className="w-4 h-4 text-[#1B6B45]" /> : <Link2 className="w-4 h-4" />}
+        </button>
         <button
           type="button"
           onClick={onToggleTheme}

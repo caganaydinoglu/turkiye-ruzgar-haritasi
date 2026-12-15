@@ -26,6 +26,7 @@ Türkiye'nin **81 ili ve 973 ilçesi** ile **Kuzey Kıbrıs'ın 6 ilçesi** (top
   - **Doğal Arazi / Biyom:** Bozkır, Ege zeytinlik/maki, Akdeniz kızılçam, Karadeniz nemli ormanı, kıyı deltası ve yüksek alpin çayır dokuları.
 - **Çok Seviyeli Kartografik Harita (5 LOD Katmanı):**
   - GPU hızlandırmalı SVG Mercator projeksiyonu, yakınlaştırmaya duyarlı ilçe sınırları, hakim rüzgar koridorları (Poyraz, Etesian, Belen/Amik, Akdeniz), dağ sırtları, akarsular, göller ve çakışmasız etiket yerleştirme.
+- **Paylaşılabilir Bağlantılar:** Görünüm, seçili il/ilçe, harita modu, dil, tema ve karşılaştırma listesi adres çubuğuna yazılır; üst çubuktaki bağlantı düğmesiyle kopyalanıp paylaşılabilir.
 - **Sıralamalar, Karşılaştırma, Simülatör ve Metodoloji:**
   - 82 bölge ve 979 ilçe arasında bölge/karar/puan filtrelemeli tam sıralama tablosu.
   - En fazla dört il veya ilçeyi rüzgar hızı, WPD, kapasite faktörü, geri dönüş süresi ve yıllık MWh üretimi açısından yan yana kıyaslama ekranı.
@@ -58,6 +59,7 @@ Modelleme, elle girilmiş yaklaşık referans noktaları arasında enterpolasyon
 
 - **Arayüz:** React 19, TypeScript, Tailwind CSS v4
 - **Harita ve Projeksiyon:** `d3-geo`, `topojson-client`, özel SVG Mercator LOD motoru
+- **Yazı tipleri:** DM Sans ve Outfit (SIL OFL 1.1), `@fontsource-variable` ile uygulamaya gömülüdür; Google Fonts'a istek yapılmaz.
 - **İkonlar ve Hareket:** `lucide-react`, `motion`
 - **Derleme:** Vite
 
@@ -129,6 +131,7 @@ An interactive cartographic wind-resource engineering and feasibility platform c
   - **Natural Land Cover / Biome:** Anatolian steppe, Aegean olive & maquis belt, Mediterranean pine, Black Sea temperate forest, coastal deltas, and alpine highlands.
 - **Multi-LOD Vector Cartography (5 Detail Tiers):**
   - GPU-accelerated SVG Mercator projection with viewport-culled district borders, prevailing wind jet corridors (Etesian / Poyraz, Belen / Amik Pass, Aegean headlands), mountain ridges, rivers, lakes, and collision-free labels.
+- **Shareable Links:** The view, selected province or district, map mode, language, theme and comparison list are stored in the address bar and can be copied with the link button in the top bar.
 - **Rankings, Comparison, Simulator & Methodology:**
   - Full filterable ranking table across all 82 regions and 979 districts.
   - Direct comparison view for up to four provinces or districts across wind speed, power density, capacity factor, payback, and annual MWh output.
@@ -161,6 +164,7 @@ Site metrics are interpolated from approximate, hand-entered reference points an
 
 - **Frontend:** React 19, TypeScript, Tailwind CSS v4
 - **Mapping & Projections:** `d3-geo`, `topojson-client`, custom SVG Mercator multi-LOD engine
+- **Fonts:** DM Sans and Outfit (SIL OFL 1.1), self-hosted via `@fontsource-variable`; no requests to Google Fonts.
 - **UI & Motion:** `lucide-react`, `motion`
 - **Build Tooling:** Vite
 

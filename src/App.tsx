@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { translations, type Lang } from './i18n/translations';
 import { useGeoData } from './data/useGeoData';
 import type { MapColorMode, TurbineScale, WindAnalysisResult } from './data/windEngine';
@@ -9,14 +9,16 @@ import { RankingsView } from './components/RankingsView';
 import { CompareView } from './components/CompareView';
 import { SimulatorView } from './components/SimulatorView';
 import { MethodologyView } from './components/MethodologyView';
+import { parseSharedState, serializeSharedState } from './data/urlState';
 
 export function App() {
   const { data, loading, error } = useGeoData();
-  const [lang, setLang] = useState<Lang>('tr');
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
-  const [activeView, setActiveView] = useState<AppView>('map');
-  const [scale, setScale] = useState<TurbineScale>('utility');
-  const [mapMode, setMapMode] = useState<MapColorMode>('feasibility');
+  const [initial] = useState(() => parseSharedState(window.location.hash));
+  const [lang, setLang] = useState<Lang>(initial.lang);
+  const [theme, setTheme] = useState<'light' | 'dark'>(initial.theme);
+  const [activeView, setActiveView] = useState<AppView>(initial.view);
+  const [scale, setScale] = useState<TurbineScale>(initial.scale);
+  const [mapMode, setMapMode] = useState<MapColorMode>(initial.mapMode);
 
   const [layers, setLayers] = useState<MapLayerToggles>({
     borders: true,
@@ -30,7 +32,8 @@ export function App() {
 
   const [selectedProvinceId, setSelectedProvinceId] = useState<string | null>(null);
   const [selectedDistrictId, setSelectedDistrictId] = useState<string | null>(null);
-  const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [compareIds, setCompareIds] = useState<string[]>(initial.compareIds);
+  const restoredRef = useRef(false);
   const [flyToTrigger, setFlyToTrigger] = useState<{
     lon: number;
     lat: number;
@@ -46,6 +49,46 @@ export function App() {
       root.classList.remove('dark');
     }
   }, [theme]);
+
+  // Restore a shared selection once the dataset is available, ignoring ids that do not exist.
+  useEffect(() => {
+    if (!data || restoredRef.current) return;
+    restoredRef.current = true;
+    setCompareIds((prev) =>
+      prev.filter((id) => data.districtAnalysis.has(id) || data.provinceAnalysis.has(id))
+    );
+    const dist = initial.districtId ? data.districtAnalysis.get(initial.districtId) : undefined;
+    const prov = initial.provinceId ? data.provinceAnalysis.get(initial.provinceId) : undefined;
+    if (dist) {
+      setSelectedProvinceId(dist.provinceId);
+      setSelectedDistrictId(dist.id);
+      setFlyToTrigger({ lon: dist.lon, lat: dist.lat, zoom: 5.5, nonce: Date.now() });
+    } else if (prov) {
+      setSelectedProvinceId(prov.provinceId);
+      setFlyToTrigger({ lon: prov.lon, lat: prov.lat, zoom: prov.provinceId === 'NCY' ? 4.2 : 3.2, nonce: Date.now() });
+    }
+  }, [data, initial]);
+
+  // Keep the address bar in sync so any state can be shared as a link.
+  useEffect(() => {
+    if (!data) return;
+    const hash = serializeSharedState({
+      view: activeView,
+      lang,
+      theme,
+      scale,
+      mapMode,
+      provinceId: selectedProvinceId,
+      districtId: selectedDistrictId,
+      compareIds,
+    });
+    const url = `${window.location.pathname}${window.location.search}${hash}`;
+    try {
+      window.history.replaceState(null, '', url);
+    } catch {
+      /* sandboxed contexts may block history updates */
+    }
+  }, [data, activeView, lang, theme, scale, mapMode, selectedProvinceId, selectedDistrictId, compareIds]);
 
   const t = translations[lang];
 

@@ -59,3 +59,10 @@ governmental telemetry.
 This application bundles or builds with open-source libraries including React,
 Vite, Tailwind CSS, TypeScript, d3-geo, topojson-client, lucide-react, and
 motion, each governed by its respective MIT, ISC, or BSD license.
+
+6. Fonts
+--------
+The DM Sans and Outfit typefaces are bundled through the @fontsource-variable
+packages and licensed under the SIL Open Font License 1.1 (https://openfontlicense.org).
+They are served from this application's own files; no request is made to
+Google Fonts or any other third-party font service.
