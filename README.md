@@ -12,6 +12,20 @@
 
 Türkiye'nin **81 ili ve 973 ilçesi** ile **Kuzey Kıbrıs'ın 6 ilçesi** (toplam 82 bölge, 979 ilçe) için rüzgar hızı, güç yoğunluğu, arazi eğimi, yüzey pürüzlülüğü, hava yoğunluğu ve geri dönüş süresi analizlerini interaktif bir kartografik harita üzerinde sunan mühendislik ve fizibilite uygulaması.
 
+<p align="center">
+  <img src="docs/screenshots/map.png" alt="Rüzgar hızı modunda Türkiye haritası" width="100%" />
+</p>
+
+<table>
+  <tr>
+    <td width="33%"><img src="docs/screenshots/simulator.png" alt="Türbin ve santral simülatörü" /></td>
+    <td width="33%"><img src="docs/screenshots/rankings.png" alt="İl ve ilçe sıralaması" /></td>
+    <td width="33%"><img src="docs/screenshots/compare.png" alt="Dört bölgenin karşılaştırması" /></td>
+  </tr>
+</table>
+
+*Ekran görüntüleri: harita, simülatör, sıralama ve karşılaştırma.*
+
 ---
 
 ## Temel Özellikler
@@ -116,6 +130,20 @@ npm run build
 🚀 **Live Demo:** [caganaydinoglu.github.io/turkiye-ruzgar-haritasi](https://caganaydinoglu.github.io/turkiye-ruzgar-haritasi/)
 
 An interactive cartographic wind-resource engineering and feasibility platform covering **all 81 provinces and 973 districts of Turkiye** alongside **6 districts of Northern Cyprus** (82 regions, 979 districts total). Compare hub-height wind speed, Rayleigh wind power density, terrain slope, surface roughness, air density, and estimated payback on a parchment-inspired multi-LOD map.
+
+<p align="center">
+  <img src="docs/screenshots/map.png" alt="Turkiye wind speed map" width="100%" />
+</p>
+
+<table>
+  <tr>
+    <td width="33%"><img src="docs/screenshots/simulator.png" alt="Turbine and wind farm simulator" /></td>
+    <td width="33%"><img src="docs/screenshots/rankings.png" alt="Province and district rankings" /></td>
+    <td width="33%"><img src="docs/screenshots/compare.png" alt="Four-region comparison" /></td>
+  </tr>
+</table>
+
+*Screenshots: map, simulator, rankings and comparison (Turkish interface).*
 
 ---
 
